@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero">
+    <div>
+        <h1>Kobilova o‘xshash vazifalarni aniqlash tizimiga xush kelibsiz!</h1>
+        <p style="color: #cbd5e1; margin-top: 8px; max-width: 650px;">
+            Laboratoriya yoki mustaqil ishingizni matn/kod ko‘rinishida kiriting yoki tayyor fayl (<code>.txt</code>, <code>.docx</code>, <code>.py</code>, <code>.cpp</code>, <code>.html</code>, <code>.css</code>, <code>.js</code>) yuklang. Tizim fayl ichidagi ma’lumotlarni bazadagi barcha ishlar bilan solishtirib, o‘xshashlik foizini aniqlaydi.
+        </p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Kod tahlili">
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ total_users }}</h3>
+        <p>Ro‘yxatdan o‘tgan foydalanuvchilar</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_subs }}</h3>
+        <p>Bazaga yuklangan ishlar soni</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_reports }}</h3>
+        <p>Yaratilgan plagiat hisobotlari</p>
+    </div>
+</div>
+
+{% if session.get('role') == 'teacher' %}
+<div class="card">
+    <h2>➕ Yangi Topshiriq Yaratish (O‘qituvchi paneli)</h2>
+    <form action="{{ url_for('add_assignment') }}" method="POST" style="display: grid; grid-template-columns: 1fr 1fr 180px auto; gap: 12px; align-items: end;">
+        <div>
+            <label>Fan nomi</label>
+            <input type="text" name="subject" placeholder="Masalan: VEB DASTURLASH" required>
+        </div>
+        <div>
+            <label>Topshiriq nomi</label>
+            <input type="text" name="title" placeholder="2-Laboratoriya: Flask va SQLite" required>
+        </div>
+        <div>
+            <label>Maksimal limit (%)</label>
+            <input type="number" name="max_similarity" value="30" min="5" max="90" required>
+        </div>
+        <button type="submit" class="btn">Qo‘shish</button>
+    </form>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2>🔍 Kod, Matn yoki Faylni Plagiatga Tekshirish</h2>
+    <form action="{{ url_for('submit_work') }}" method="POST" enctype="multipart/form-data">
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+            <div class="form-group">
+                <label>Fanni va topshiriqni tanlang</label>
+                <select name="assignment_id" required>
+                    {% for a in assignments %}
+                        <option value="{{ a['id'] }}">{{ a['subject'] }} — {{ a['title'] }} (Limit: {{ a['max_similarity'] }}%)</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Tahlil turi / Dasturlash tili</label>
+                <select name="language">
+                    <option value="text">Oddiy matn (Mustaqil ish / Referat)</option>
+                    <option value="python">Python kodi</option>
+                    <option value="cpp">C++ kodi</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>📂 Fayl yuklash (ixtiyoriy: .txt, .docx, .py, .cpp, .html, .css, .js)</label>
+            <input type="file" name="work_file" accept=".txt,.docx,.py,.cpp,.html,.css,.js">
+            <small style="color: var(--muted);">Agar fayl yuklasangiz, pastdagi matn maydonini bo‘sh qoldirishingiz mumkin — tizim fayl ichidagi ma’lumotni o‘zi o‘qiydi.</small>
+        </div>
+
+        <div class="form-group">
+            <label>Yoki dastur kodi / matnni shu yerga joylashtiring</label>
+            <textarea name="raw_content" placeholder="Kod yoki matnni shu yerga yozing..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Bazaga saqlash va Tekshirish</button>
+    </form>
+</div>
+
+{% endblock %}

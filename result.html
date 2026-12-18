@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <div>
+            <h2>📊 Tekshiruv Natijasi</h2>
+            <p style="color: var(--muted);">{{ sub['subject'] }} — {{ sub['title'] }}</p>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn">← Orqaga qaytish</a>
+    </div>
+
+    {% if not report %}
+        <div class="alert alert-success">
+            <strong>0% o‘xshashlik!</strong> Ushbu topshiriq bo‘yicha bazadagi birinchi ish yuklandi. Ishingiz ma’lumotlar bazasiga namunaviy asos sifatida saqlandi.
+        </div>
+    {% else %}
+        {% set is_plag = report['similarity_percent'] > sub['max_similarity'] %}
+        <div class="alert {{ 'alert-danger' if is_plag else 'alert-success' }}">
+            <h3>O‘xshashlik darajasi: {{ report['similarity_percent'] }}% (Ruxsat etilgan limit: {{ sub['max_similarity'] }}%)</h3>
+            <p style="margin-top: 6px;">
+                Eng yuqori moslik <strong>{{ matched_sub['full_name'] }}</strong> ({{ matched_sub['group_name'] }}) ning ishi bilan aniqlandi.
+                Holat: <strong>{{ 'PLAGIAT ANIQLANDI ❌' if is_plag else 'QABUL QILINDI ✅' }}</strong>
+            </p>
+        </div>
+
+        <div class="compare-grid" style="margin-top: 20px;">
+            <div>
+                <h4 style="margin-bottom: 8px; color: var(--primary);">Siz yuklagan ish ({{ sub['full_name'] }})</h4>
+                <pre>{{ sub['raw_content'] }}</pre>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 8px; color: var(--warning);">Bazadan topilgan o‘xshash ish ({{ matched_sub['full_name'] }})</h4>
+                <pre>{{ matched_sub['raw_content'] }}</pre>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

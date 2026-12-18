@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <h2>📑 Barcha Plagiat Tekshiruvlari Tarixi</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Topshiriq</th>
+                <th>Tekshirilgan talaba</th>
+                <th>Kim bilan mos keldi</th>
+                <th>O‘xshashlik</th>
+                <th>Holat</th>
+                <th>Sana</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in reports %}
+            <tr>
+                <td>#{{ r['id'] }}</td>
+                <td>{{ r['subject'] }}<br><small style="color: var(--muted);">{{ r['title'] }}</small></td>
+                <td>{{ r['author_name'] }} ({{ r['author_group'] }})</td>
+                <td>{{ r['matched_name'] }}</td>
+                <td><strong>{{ r['similarity_percent'] }}%</strong></td>
+                <td>
+                    {% if r['similarity_percent'] > r['max_similarity'] %}
+                        <span class="badge badge-bad">Limitdan oshgan</span>
+                    {% else %}
+                        <span class="badge badge-ok">Toza</span>
+                    {% endif %}
+                </td>
+                <td>{{ r['checked_at'] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" style="text-align: center; color: var(--muted);">Hozircha solishtirilgan hisobotlar yo‘q.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

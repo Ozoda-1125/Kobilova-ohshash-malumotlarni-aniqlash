@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGuard — Anti-Plagiat & Kod Tekshiruvchi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('dashboard') }}" class="brand">🛡️ CodeGuard AI</a>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Tekshiruv paneli</a>
+            <a href="{{ url_for('reports') }}">Hisobotlar tarixi</a>
+            <a href="{{ url_for('database_view') }}">Ma'lumotlar bazasi (SQL)</a>
+            <span class="user-badge">{{ session.get('full_name') }} ({{ 'O‘qituvchi' if session.get('role') == 'teacher' else 'Talaba' }})</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Chiqish</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

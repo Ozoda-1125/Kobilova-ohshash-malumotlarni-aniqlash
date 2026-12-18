@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Kirish — CodeGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-banner">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80" alt="Dasturlash kodi tahlili">
+        <h1>CodeGuard Platformasi</h1>
+        <p style="color: #cbd5e1; max-width: 420px; margin-top: 10px;">
+            Laboratoriya va mustaqil ishlardagi matn hamda dastur kodlarini avtomatik tahlil qiluvchi anti-plagiat tizimi.
+        </p>
+    </div>
+
+    <div class="auth-form-box">
+        <div class="auth-card">
+            <h2 style="margin-bottom: 6px;">Tizimga kirish</h2>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">Hisobingiz ma'lumotlarini kiriting</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, msg in messages %}
+                        <div class="alert alert-{{ category }}">{{ msg }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                <div class="form-group">
+                    <label>Login (Username)</label>
+                    <input type="text" name="username" placeholder="Masalan: ozoda_dev" required>
+                </div>
+                <div class="form-group">
+                    <label>Parol</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Kirish</button>
+            </form>
+
+            <p style="margin-top: 18px; text-align: center; font-size: 0.9rem; color: var(--muted);">
+                Hisobingiz yo‘qmi? <a href="{{ url_for('register') }}" style="color: var(--primary);">Ro‘yxatdan o‘tish</a>
+            </p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

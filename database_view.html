@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+    <h2>🗄️ Ma’lumotlar Bazasi Jadvallari (SQLite Jonli Ko‘rinishi)</h2>
+    <p style="color: var(--muted); margin-bottom: 20px;">
+        Ushbu sahifa veb-sayt orqali kiritilgan ma’lumotlar real vaqtda <code>database.db</code> jadvallariga yozilayotganini tasdiqlaydi.
+    </p>
+
+    <h3 style="margin-top: 20px; color: var(--primary);">1. `submissions` jadvali (Yuklangan ishlar va tokenlar)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Muallif</th>
+                <th>Topshiriq</th>
+                <th>Til</th>
+                <th>Normallashtirilgan tokenlar (bazada saqlanishi)</th>
+                <th>Vaqt</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in submissions %}
+            <tr>
+                <td>{{ s['id'] }}</td>
+                <td>{{ s['full_name'] }}</td>
+                <td>{{ s['title'] }}</td>
+                <td>{{ s['language'] }}</td>
+                <td><code>{{ s['normalized_tokens'][:70] }}...</code></td>
+                <td>{{ s['created_at'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 style="margin-top: 30px; color: var(--accent);">2. `users` jadvali (Foydalanuvchilar)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ism-familiya</th>
+                <th>Login</th>
+                <th>Guruh</th>
+                <th>Rol</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u['id'] }}</td>
+                <td>{{ u['full_name'] }}</td>
+                <td>{{ u['username'] }}</td>
+                <td>{{ u['group_name'] }}</td>
+                <td>{{ u['role'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
